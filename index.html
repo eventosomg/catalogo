@@ -30,6 +30,8 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td{padding:8px 0;border-
 .strips{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 16px}.strips img{height:460px;max-width:none;scroll-snap-align:start;border:1px solid #ddd}
 details{background:#fff;border-radius:12px;margin:8px 0;padding:12px 16px;border:1px solid #e6e1f0}summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-weight:600}
 form{display:grid;gap:12px;max-width:520px;margin-top:20px}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+#serv{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}#serv legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}#serv label{display:block;position:relative;cursor:pointer}#serv input{position:absolute;opacity:0;width:1px;height:1px;padding:0}#serv span{display:block;padding:10px 14px;border-radius:99px;background:#fff;color:var(--n);border:2px solid #fff}#serv input:checked+span{background:var(--y);border-color:var(--y)}#serv input:focus-visible+span{border-color:var(--r)}#combo{background:#fff;color:var(--n);border:3px solid var(--y);border-radius:12px;padding:12px 14px}#combo[hidden]{display:none}
+button.btn{cursor:pointer}#quote{background:#fff;color:var(--n);border-radius:16px;padding:20px;max-width:520px;margin-top:20px}#quote[hidden]{display:none}#quote h3{margin:0 0 4px}#quote table{width:100%;border-collapse:collapse;margin:10px 0}#quote td{padding:9px 0;border-bottom:1px solid #eee;vertical-align:top}#quote td+td{text-align:right;white-space:nowrap;padding-left:10px;font-weight:700}#quote small{display:block;opacity:.75}#quote .tt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:22px;margin:6px 0 14px}#quote .tt small{font-weight:400;font-size:13px}#quote .pick button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:2px solid var(--y);background:#fff;color:var(--n);font:14px Inter,sans-serif;cursor:pointer}#quote .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#quote .sec{background:#fff;color:var(--n);border:2px solid var(--n)}#print{display:none}@page{margin:16mm}@media print{body>*:not(#print){display:none!important}body{background:#fff!important}#print{display:block;color:#000;font:14px Inter,sans-serif}#print table{width:100%;border-collapse:collapse}#print td{padding:8px 0;border-bottom:1px solid #ddd}#print td+td{text-align:right}#print small{display:block}#print .tt{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:12px 0}#print .acts,#print .pick{display:none}#print img{height:60px}}
 input,select{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:0;width:100%;background:#fff;color:var(--n)}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 20px #0005}
 footer{padding:28px 0 90px;font-size:14px;text-align:center}
@@ -120,16 +122,65 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
 <details><summary>Niños, niñas y redes</summary><p>Los chicos deben estar bajo supervisión adulta. Podemos registrar contenido para redes: avisanos antes si preferís que no se publique.</p></details>
 <details><summary>5% OFF</summary><p>Contratando 3 o más servicios para un mismo evento.</p></details></div></section>
 <section class="dark" id="contacto"><div class="w"><h2>Contanos sobre tu evento</h2><p>Completá lo que sepas y se arma el mensaje de WhatsApp. No se envía nada hasta que lo mandes vos.</p>
-<form id="f" onsubmit="return false"><label>Fecha<input id="fecha" type="date"></label><label>Ubicación del evento / salón<input id="lugar"></label><label>Cantidad de invitados<input id="inv" type="number" min="1" inputmode="numeric"></label><label>Servicio<select id="serv"><option>Todavía no sé</option><option>Photobus</option><option>Phototruck</option><option>Cabina inflable</option><option>Cabina de tela</option><option>Spin 360</option><option>Fly 360</option><option>Photo QR</option><option>iPad Booth</option><option>Artist Booth</option><option>Glitter Bar</option><option>Foto Imán</option><option>Polaroid</option><option>Un combo</option></select></label><a class="btn" id="send" href="https://wa.me/5491171091586">Consultar disponibilidad</a></form>
+<form id="f" onsubmit="return false"><label>Tu nombre<input id="nom" autocomplete="name"></label><label>Fecha<input id="fecha" type="date"></label><label>Ubicación del evento / salón<input id="lugar"></label><label>Cantidad de invitados<input id="inv" type="number" min="1" inputmode="numeric"></label><fieldset id="serv"><legend>Servicios (podés elegir varios)</legend><label><input type="checkbox" value="Photobus"><span>Photobus</span></label><label><input type="checkbox" value="Phototruck"><span>Phototruck</span></label><label><input type="checkbox" value="Cabina inflable"><span>Cabina inflable</span></label><label><input type="checkbox" value="Cabina de tela"><span>Cabina de tela</span></label><label><input type="checkbox" value="Spin 360"><span>Spin 360</span></label><label><input type="checkbox" value="Fly 360"><span>Fly 360</span></label><label><input type="checkbox" value="Photo QR"><span>Photo QR</span></label><label><input type="checkbox" value="iPad Booth"><span>iPad Booth</span></label><label><input type="checkbox" value="Artist Booth sin impresión"><span>Artist Booth sin impresión</span></label><label><input type="checkbox" value="Artist Booth con impresión"><span>Artist Booth con impresión</span></label><label><input type="checkbox" value="Glitter Bar"><span>Glitter Bar</span></label><label><input type="checkbox" value="Foto Imán"><span>Foto Imán</span></label><label><input type="checkbox" value="Polaroid"><span>Polaroid</span></label></fieldset><div id="combo" role="status" hidden></div><button type="button" class="btn" id="ver">Ver mi presupuesto</button></form><div id="quote" aria-live="polite" hidden></div><p><a href="https://wa.me/5491171091586?text=Hola%20OMG!%20Quiero%20hacer%20una%20consulta.">¿No sabés qué elegir? Escribinos</a></p>
 <p style="margin-top:28px">WhatsApp: 11 7109-1586<br>Instagram: <a href="https://instagram.com/omgphotobooth">@omgphotobooth</a><br>Email: <a href="mailto:infoeventosomg@gmail.com">infoeventosomg@gmail.com</a></p></div></section>
 <footer>OMG Photobooth · ¡Share happiness! · Valores 2027</footer>
 <a class="btn fab" href="https://wa.me/5491171091586">WhatsApp</a>
 <script>
 const g=i=>document.getElementById(i);
-function upd(){let d=g('fecha').value.split('-').reverse().join('/');let m='Hola OMG! Quiero un presupuesto.';
-if(d)m+='\nFecha: '+d;if(g('lugar').value)m+='\nUbicación del evento / salón: '+g('lugar').value;if(g('inv').value)m+='\nInvitados: '+g('inv').value;m+='\nServicio: '+g('serv').value;
-g('send').href='https://wa.me/5491171091586?text='+encodeURIComponent(m)}
-g('f').addEventListener('input',upd);g('f').addEventListener('change',upd);upd();
+const COMBOS=[['Combo Mágico',1350000,['V','Glitter Bar']],['Full Digital',1400000,['V','Artist Booth sin impresión']],['Fiesta WOW',1500000,['Fly 360','V']],['Fiesta Total',1550000,['V','Artist Booth con impresión']],['Experiencia Full',2000000,['V','Artist Booth con impresión','Glitter Bar']],['Deluxe OMG',2700000,['V','Artist Booth con impresión','Fly 360','Glitter Bar']]];
+const SUELTO={'Photobus':950000,'Phototruck':950000,'Fly 360':750000,'Artist Booth sin impresión':600000,'Artist Booth con impresión':800000,'Glitter Bar':500000};
+function comboDe(sel){let best=null;for(const [n,p,need] of COMBOS)for(const v of ['Photobus','Phototruck']){const ks=need.map(k=>k==='V'?v:k);if(ks.every(k=>sel.includes(k))){const save=ks.reduce((t,k)=>t+SUELTO[k],0)-p;if(!best||save>best.save)best={n,p,ks,save}}}return best}
+const Z=[['c1','CABA · Zona 1',20000,'Núñez,Saavedra,Coghlan,Belgrano,Palermo,Villa Urquiza,Colegiales,Villa Ortúzar,Villa Pueyrredón,Parque Chas,Recoleta,Chacarita,Agronomía,Villa Devoto,Villa Crespo,Paternal,Retiro,Villa del Parque'],
+['c2','CABA · Zona 2',30000,'San Nicolás,Villa General Mitre,Balvanera,Almagro,Monserrat,Puerto Madero,Caballito,Villa Santa Rita,Monte Castro,Villa Real,San Telmo,Parque Patricios,Villa Luro,San Cristóbal,Constitución,Flores,Floresta,Versalles,Boedo,Vélez Sarsfield,Parque Chacabuco,La Boca,Liniers,Barracas,Parque Avellaneda,Nueva Pompeya,Mataderos,Villa Soldati,Villa Lugano,Villa Riachuelo'],
+['g1','GBA · Zona 1',45000,'San Isidro,Vicente López,San Martín,Tres de Febrero'],
+['g2','GBA · Zona 2',55000,'Tigre,San Fernando,Malvinas Argentinas,San Miguel,Hurlingham'],
+['g3','GBA · Zona 3',75000,'Escobar,Pilar,José C. Paz,Moreno,Ituzaingó,General Rodríguez,Morón,Avellaneda,Lanús,Merlo,Lomas de Zamora,La Matanza,Quilmes,Marcos Paz,Almirante Brown,Esteban Echeverría,Ezeiza'],
+['g4','GBA · Zona 4',90000,'Berazategui,Florencio Varela,Ensenada,Berisso,Presidente Perón,La Plata,San Vicente,Cañuelas,Exaltación de la Cruz']];
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^partido (de |del )?/,'').replace(/\b(general|villa|la)\b/g,'').replace(/[^a-z]/g,'');
+function zoneOf(a){const caba=/Aut[oó]noma/i.test(a.state||'');if(!caba&&a.state!=='Buenos Aires')return null;
+ const names=(caba?[a.suburb,a.neighbourhood,a.quarter]:[a.state_district,a.county]).filter(Boolean).map(norm);
+ for(const z of Z){if((z[0][0]==='c')!==caba)continue;const l=z[3].split(',');for(const n of l)if(names.includes(norm(n)))return{z:z,place:n}}return null}
+const PRE={'Photobus':950000,'Phototruck':950000,'Cabina inflable':650000,'Cabina de tela':550000,'Spin 360':750000,'Fly 360':750000,'Photo QR':850000,'iPad Booth':750000,'Artist Booth sin impresión':600000,'Artist Booth con impresión':800000,'Glitter Bar':500000,'Foto Imán':990000,'Polaroid':950000};
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('es-AR');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const elegidos=()=>[...g('serv').querySelectorAll('input:checked')].map(i=>i.value);
+let tr=null,opciones=[],turno=0;
+function upd(){const sel=elegidos(),c=comboDe(sel);g('combo').hidden=!c;
+g('combo').innerHTML=c?'🎉 ¡Tenés combo! <b>'+c.n+'</b><br>'+c.ks.join(' + ')+' · <b>'+money(c.p)+'</b><br><small>2 horas de cada servicio, traslado aparte.'+(sel.length>c.ks.length?' Los demás servicios se suman aparte.':'')+'</small>':'';}
+function armar(){const sel=elegidos(),q=g('quote');q.hidden=false;
+if(!sel.length){q.innerHTML='Elegí al menos un servicio para armar tu presupuesto.';return}
+const c=comboDe(sel),inv=+g('inv').value||0,rows=[],pend=[];let sub=0;
+const add=(t,d,v)=>{rows.push([t,d,v]);if(v!=null)sub+=v};
+if(c)add(c.n,c.ks.join(' + ')+' · 2 horas de cada uno',c.p);
+for(const k of sel){if(c&&c.ks.includes(k))continue;
+ if(k==='Glitter Bar'){if(inv>300){add(k,'Más de 300 invitados',null);pend.push('Glitter Bar')}else add(k,(inv>150?'150 a 300 invitados':'Hasta 150 invitados')+' · 2 horas',inv>150?750000:500000)}
+ else add(k,'2 horas',PRE[k])}
+if(c&&c.ks.includes('Glitter Bar')&&inv>150)pend.push('el adicional de Glitter por más de 150 invitados');
+if(!c&&sel.length>=3)add('5% OFF','Por 3 o más servicios',-Math.round(sub*.05));
+if(!tr)pend.push('el traslado');
+const total=sub+(tr?tr.z[2]:0),f=g('fecha').value.split('-').reverse().join('/'),lugar=g('lugar').value.trim(),nom=g('nom').value.trim();
+const filas=rows.concat([['Traslado',tr?tr.z[1]+' · '+tr.place:'Lo confirmamos con la dirección',tr?tr.z[2]:null]]);
+let m='Hola OMG! Armé mi presupuesto en la web y quiero consultar disponibilidad.';
+if(nom)m+='\nNombre: '+nom;if(f)m+='\nFecha: '+f;if(lugar)m+='\nUbicación del evento / salón: '+lugar;if(inv)m+='\nInvitados: '+inv;
+m+='\nServicios: '+sel.join(', ');if(c)m+='\nCombo armado: '+c.n;
+m+='\n\n'+filas.map(r=>'• '+r[0]+': '+(r[2]==null?'a confirmar':money(r[2]))).join('\n')+'\nTotal: '+money(total)+(pend.length?' (falta confirmar '+pend.join(' y ')+')':'');
+q.innerHTML='<h3>Tu presupuesto</h3><div>'+esc([nom,f,lugar].filter(Boolean).join(' · '))+'</div><table>'+filas.map(r=>'<tr><td><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></td><td>'+(r[2]==null?'A confirmar':money(r[2]))+'</td></tr>').join('')+'</table>'+
+(opciones.length?'<div class="pick"><b>¿Cuál es el lugar? Tocalo para sumar el traslado:</b></div>':'')+
+'<div class="tt"><div>Total<small>'+(pend.length?'Falta confirmar '+pend.join(' y '):'Con traslado incluido')+'</small></div><div>'+money(total)+'</div></div>'+
+'<small>Valores 2027. Reserva con el 50% y el resto antes del evento. Pagos en pesos a la cotización del dólar blue del día. La fecha queda sujeta a disponibilidad.</small>'+
+'<div class="acts"><a class="btn" id="send" href="https://wa.me/5491171091586?text='+encodeURIComponent(m)+'">Consultar disponibilidad</a><button type="button" class="btn sec" id="pdf">Guardar PDF</button></div>';
+opciones.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.label.split(',').slice(0,4).join(',')+' → '+money(o.z[2]);b.onclick=()=>{tr=o;opciones=[];armar()};q.querySelector('.pick').appendChild(b)});
+g('pdf').onclick=()=>{let p=g('print');if(!p){p=document.createElement('div');p.id='print';document.body.appendChild(p)}p.innerHTML=q.innerHTML+'<p>WhatsApp 11 7109-1586 · @omgphotobooth</p>';p.prepend(document.querySelector('header img').cloneNode());window.print()}}
+async function buscar(){const t=g('lugar').value.trim(),n=++turno;tr=null;opciones=[];if(!t||!elegidos().length)return;
+const campo={z:Z[5],place:'PK Campo, Capilla del Señor',label:'PK Campo (Capilla del Señor)'},mart={z:Z[2],place:'Espacio PK, Martínez',label:'Espacio PK (Martínez)'},x=t.toLowerCase();
+if(/\bpk\b|granero/.test(x)){if(/campo|granero|capilla/.test(x))tr=campo;else if(/mart[ií]nez|elcano/.test(x))tr=mart;else opciones=[campo,mart];return}
+try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&countrycodes=ar&q='+encodeURIComponent(t));if(!r.ok)return;
+const found=[];for(const y of await r.json()){const z=zoneOf(y.address||{});if(z&&!found.some(o=>o.place===z.place))found.push({...z,label:y.display_name})}
+if(n===turno)opciones=found}catch(e){}}
+g('ver').onclick=async()=>{const q=g('quote');q.hidden=false;q.textContent='Armando tu presupuesto...';await buscar();armar();q.scrollIntoView({behavior:'smooth',block:'start'})};
+const limpiar=()=>{turno++;tr=null;opciones=[];g('quote').hidden=true;upd()};
+g('f').addEventListener('input',limpiar);g('f').addEventListener('change',limpiar);upd();
 </script>
 <script>
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
