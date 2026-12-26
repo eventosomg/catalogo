@@ -309,7 +309,7 @@ m.querySelectorAll('.ley button').forEach(b=>b.onclick=()=>{const s=svgs.find(s=
 .sl .dots button::after{content:"";display:block;width:9px;height:9px;margin:auto;border-radius:50%;background:#ffffff80;box-shadow:0 0 3px #000}
 .sl .dots button[aria-current=true]::after{background:#fff;transform:scale(1.3)}
 @media(min-width:700px){.card>.sl{width:44%;flex:0 0 44%;align-self:center}}
-@media(max-width:699px){.card .b{display:contents}.card .b>*{margin-left:18px;margin-right:18px}.card .b>:last-child{margin-bottom:22px}.card .b>table{width:calc(100% - 36px)}.card .b>h3{order:-1;margin-top:18px;margin-bottom:14px}.card .b>h3+p{margin-top:16px}}
+@media(max-width:699px){.card .b{display:contents}.card .b>*{margin-left:18px;margin-right:18px}.card .b>:last-child{margin-bottom:22px}.card .b>table,.card .b>.add{width:calc(100% - 36px)}.card .b>h3{order:-1;margin-top:18px;margin-bottom:14px}.card .b>h3+p{margin-top:16px}}
 </style><script>
 document.querySelectorAll('.sl').forEach(sl=>{const tr=sl.querySelector('.tr'),n=tr.children.length,dots=[...sl.querySelectorAll('.dots button')];let i=0,vis=false;
  const sync=()=>{dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));[...tr.children].forEach((s,k)=>{const v=s.querySelector('video');if(v){v.muted=true;if(vis&&k===i)v.play().catch(()=>{v.controls=true});else v.pause()}})};
