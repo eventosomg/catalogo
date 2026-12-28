@@ -10,6 +10,10 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 if(a.id==='send')gtag('event','chequear_disponibilidad',{servicios:marcados()});
 else if(a.id==='save')gtag('event','guardar_imagen',{servicios:marcados()});
 else gtag('event','click_whatsapp',{origen:a.classList.contains('fab')?'Botón flotante':a.closest('.combo')?'Combo: '+a.closest('.combo').querySelector('h3').textContent:'Consulta'})},true)})();</script>
+<script>if(location.hostname==='eventosomg.github.io'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1080129518431025');fbq('init','1080129518431025');fbq('track','PageView');
+let armo=false;document.addEventListener('change',e=>{const i=e.target;if(!armo&&i.matches&&i.matches('#serv input')&&i.checked){armo=true;fbq('track','InitiateCheckout')}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;fbq('track',a.id==='send'?'Lead':'Contact')},true)}</script>
 
 <style>
 :root{--n:#1A1033;--r:#E0115F;--y:#FFD23F;--c:#F6F3FB}
