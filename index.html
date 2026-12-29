@@ -4,10 +4,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 if(location.hostname==='eventosomg.github.io'){const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-7SWM2DXCN5';document.head.appendChild(t)}
 gtag('js',new Date());gtag('config','G-7SWM2DXCN5',{allow_google_signals:false,allow_ad_personalization_signals:false});
+gtag('config','AW-18663171988',{allow_ad_personalization_signals:false});
 (()=>{const marcados=()=>[...document.querySelectorAll('#serv input:checked')].map(i=>i.value).join(', ').slice(0,100);
 document.addEventListener('change',e=>{const i=e.target;if(i.matches&&i.matches('#serv input')&&i.checked)gtag('event','agregar_presupuesto',{servicio:i.value})},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"],#save');if(!a)return;
-if(a.id==='send')gtag('event','chequear_disponibilidad',{servicios:marcados()});
+if(a.id==='send'){gtag('event','chequear_disponibilidad',{servicios:marcados()});gtag('event','conversion',{send_to:'AW-18663171988/_ak1CLjZoNcdEJTPpcNF',value:1.0,currency:'ARS'})}
 else if(a.id==='save')gtag('event','guardar_imagen',{servicios:marcados()});
 else gtag('event','click_whatsapp',{origen:a.classList.contains('fab')?'Botón flotante':a.closest('.combo')?'Combo: '+a.closest('.combo').querySelector('h3').textContent:'Consulta'})},true)})();</script>
 <script>if(location.hostname==='eventosomg.github.io'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
